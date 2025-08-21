@@ -1,17 +1,44 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mvc:View xmlns:mvc="sap.ui.core.mvc"
-  xmlns="sap.m"
-  xmlns:layout="sap.ui.layout"
-  xmlns:form="sap.ui.layout.form"
-  xmlns:core="sap.ui.core"
-  xmlns:richtexteditor="sap.ui.richtexteditor"
-  xmlns:viz="sap.viz.ui5"
-  controllerName="preview.app.controller.CustomizingRequestView"
-  displayBlock="true">
-  <Page title="CustomizingRequestView" enableScrolling="true">
-    <content>
-      <Title id="title_ggt676h9" text="Customizing request in SAP"/>
-      <Text id="dialogLayout"/>
-    </content>
-  </Page>
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:layout="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	controllerName="converted.customizingrequestview.controller.CustomizingRequestView"
+	displayBlock="true"
+          xmlns:commons="sap.ui.commons">
+	<Page title="Customizing Request" enableScrolling="true">
+		<content>
+			<Title text="Customizing request in SAP" level="H1" />
+			<layout:VerticalLayout width="100%" class="sapUiTinyMargin">
+				<form:SimpleForm id="requestForm" labelSpanL="3" labelSpanM="3" adjustLabelSpan="false"
+					emptySpanL="4" emptySpanM="4" editable="true" layout="ResponsiveGridLayout">
+					<form:FormElement label="Table Maintenance:">
+						<form:content>
+							<Input value="{formData>/tableMaintenancePath}" width="300px" />
+						</form:content>
+					</form:FormElement>
+					<form:FormElement label="Request*">
+						<form:content>
+							<Input value="{formData>/requestID}" width="120px" required="true" aria-required="true"/>
+						</form:content>
+					</form:FormElement>
+          <form:FormElement label="Description">
+						<form:content>
+              <Input value="{formData>/requestDescription}" width="200px"/>
+						</form:content>
+					</form:FormElement>
+					<form:FormElement label="Short Description">
+						<form:content>
+							<Input value="{formData>/shortDescription}" width="300px" />
+						</form:content>
+					</form:FormElement>
+				</form:SimpleForm>
+				<layout:HorizontalLayout hAlign="End" class="sapUiSmallMargin">
+					<Button id="ownRequestsButton" text="Own Requests" icon="sap-icon://accept" press="onActionOwnRequests" tooltip="Show existing own requests"/>
+					<Button id="cancelButton" text="Cancel" icon="sap-icon://decline" press="onActionCancel" tooltip="Cancel and close dialog"/>
+				</layout:HorizontalLayout>
+			</layout:VerticalLayout>
+		</content>
+	</Page>
 </mvc:View>

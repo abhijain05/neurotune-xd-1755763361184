@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="CustomizingRequestView">
+    <Title text="Customizing request in SAP"/>
+    <VLayout id="dialogLayout">
+      <FormContainer id="requestForm" colCount="2">
+        <FormElement id="tableMaintenanceFormElement">
+          <Label id="tableMaintenanceLabel" text="Table Maintenance:" labelFor="tableMaintenanceField"/>
+          <Field id="tableMaintenanceFieldContainer">
+            <InputField id="tableMaintenanceField" value="{/formData/tableMaintenancePath}" width="250px" tooltip="Path to the table maintenance object"/>
+          </Field>
+        </FormElement>
+        <FormElement id="requestFormElement">
+          <Label id="requestLabel" text="Request*" labelFor="requestIDField"/>
+          <Field id="requestFieldsContainer">
+            <HBox id="requestIDAndDescriptionBox" cellSpacing="5px">
+              <InputField id="requestIDField" value="{/formData/requestID}" width="120px" required="true" tooltip="Customizing Request ID"/>
+              <TextView id="requestDescriptionTextView" text="{/formData/requestDescription}" width="180px" tooltip="Description of the customizing request"/>
+            </HBox>
+          </Field>
+        </FormElement>
+        <FormElement id="shortDescriptionFormElement">
+          <Label id="shortDescriptionLabel" text="Short Description" labelFor="shortDescriptionField"/>
+          <Field id="shortDescriptionFieldContainer">
+            <InputField id="shortDescriptionField" value="{/formData/shortDescription}" width="300px" tooltip="Short description for the request"/>
+          </Field>
+        </FormElement>
+      </FormContainer>
+      <FlowLayout id="actionButtonsLayout" hAlign="End" padding="10px">
+        <Button id="ownRequestsButton" text="Own Requests" icon="sap-icon://accept" tooltip="Show existing own requests" onAction="onActionOwnRequests"/>
+        <Button id="cancelButton" text="" icon="sap-icon://decline" tooltip="Cancel and close dialog" onAction="onActionCancel"/>
+      </FlowLayout>
+    </VLayout>
+  </View>
+  <Controller name="CustomizingRequestViewController">
+    <Methods>
+      <Method name="onActionOwnRequests">
+        <Parameters/>
+        <Body>
+          <![CDATA[
+            // This method is triggered when the "Own Requests" button is clicked.
+            // Potential business logic:
+            // 1. Fetch and display a list of requests created by the current user.
+            // 2. Open a new pop-up or navigate to a different view showing these requests.
+            // Example: wdComponentAPI.getMessageManager().reportSuccess("Loading own requests...");
+            // Example: wdComponentAPI.getWindowManager().createModalWindow("OwnRequestsView", "Own Requests", null, true).open();
+          ]]>
+        </Body>
+      </Method>
+      <Method name="onActionCancel">
+        <Parameters/>
+        <Body>
+          <![CDATA[
+            // This method is triggered when the "X" (Cancel) button is clicked.
+            // Potential business logic:
+            // 1. Close the current modal dialog/window.
+            // 2. Discard any unsaved changes in the form.
+            // Example: wdComponentAPI.getWindowManager().getCurrentWindow().destroy();
+          ]]>
+        </Body>
+      </Method>
+    </Methods>
+  </Controller>
+</WebDynpro>
